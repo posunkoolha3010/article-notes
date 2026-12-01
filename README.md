@@ -4,6 +4,7 @@ A web app for working through a folder of scientific PDFs: short notes on every 
 
 - Notes as editable blocks: headings, bullets, coloured callouts, quotes tied to a PDF page, images pasted with Ctrl+V
 - Reading progress for every paper: unread / reading / read, with a progress bar
+- Add other folders of papers: each PDF is read for its title, year and DOI, and duplicates are detected and skipped
 - Search by words, authors, years and tags; filter by folder, importance and progress
 - Built-in PDF viewer (pdf.js): the article page only, zoom, fit to width, selectable text, the quote highlighted
 - Translator into English, Lithuanian or Russian, including text selected in the PDF

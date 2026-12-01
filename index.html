@@ -113,13 +113,13 @@ main.pdfmax{grid-template-columns:0 0 minmax(0,1fr)}
 #tagbox{display:none;position:absolute;z-index:9;background:var(--surf);border:1px solid var(--line2);border-radius:8px;padding:9px;max-width:620px;max-height:50vh;overflow:auto;box-shadow:0 6px 24px rgba(0,0,0,.14)}
 #newsBtn{position:relative;padding:3px 8px}
 #newsBtn.newdot:after{content:"";position:absolute;top:1px;right:1px;width:7px;height:7px;border-radius:50%;background:#d85a30}
-#newsPanel{position:fixed;right:10px;top:46px;width:min(460px,94vw);max-height:76vh;overflow:auto;z-index:40;
+#newsPanel,#impPanel{position:fixed;right:10px;top:46px;width:min(460px,94vw);max-height:76vh;overflow:auto;z-index:40;
  background:var(--surf);border:1px solid var(--line2);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:12px 15px;display:none}
-#newsPanel.show{display:block}
-#newsPanel h3{font:500 15px/1.3 inherit;margin:0 0 6px;display:flex;align-items:center}
-#newsPanel h4{font:500 12.5px/1.3 inherit;color:var(--tx2);margin:12px 0 4px}
-#newsPanel ul{margin:0;padding-left:18px}
-#newsPanel li{margin:0 0 5px}
+#newsPanel.show,#impPanel.show{display:block}
+#newsPanel h3,#impPanel h3{font:500 15px/1.3 inherit;margin:0 0 6px;display:flex;align-items:center}
+#newsPanel h4,#impPanel h4{font:500 12.5px/1.3 inherit;color:var(--tx2);margin:12px 0 4px}
+#newsPanel ul,#impPanel ul{margin:0;padding-left:18px}
+#newsPanel li,#impPanel li{margin:0 0 5px}
 .sv{font-size:12px;color:var(--tx3);flex:0 0 118px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #progTx{flex:0 0 162px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0}
 #symbox{line-height:1.5}
@@ -136,6 +136,7 @@ main.pdfmax{grid-template-columns:0 0 minmax(0,1fr)}
 <button id="btnPdf">PDF</button>
 <button id="btnFsm" title="уменьшить текст заметок">A−</button>
 <button id="btnFsp" title="увеличить текст заметок">A+</button>
+<button id="btnAddLib" title="добавить ещё папку со статьями">+ папка</button>
 <button id="newsBtn" title="Что нового">✦</button>
 <select id="lang" title="язык интерфейса" style="padding:3px 5px;font-size:12px;width:62px"><option value="ru">RU</option><option value="en">EN</option><option value="lt">LT</option></select>
 <button id="btnDark" title="тёмная тема">◐</button>
@@ -230,7 +231,7 @@ const TR={en:{
 'Браузер не пускает страницу к файлам на диске напрямую. Нажми «Подключить папку» и выбери ARTICLES — тогда PDF будут открываться здесь же, со страницей и подсветкой.':'The browser does not let this page read files from disk directly. Click “Connect the articles folder” and choose ARTICLES — then PDFs open here, on the right page and with the quote highlighted.',
 'Файлы pdfjs не найдены рядом со страницей.':'The pdfjs files were not found next to this page.',
 'Браузер не поддерживает выбор папки. Открывай PDF кнопкой «Открыть в новой вкладке».':'This browser cannot pick a folder. Use “Open in a new tab” for PDFs.',
-'Что нового':'What’s new','Закрыть':'Close','Первый запуск':'First run','Загрузить notes_data.json':'Load notes_data.json','Начать с пустого':'Start empty',
+'Что нового':'What’s new','Закрыть':'Close','+ папка':'+ folder','добавить ещё папку со статьями':'add another folder of papers','Папка':'Folder','Читаю PDF':'Reading PDFs','Новых статей':'New papers','Уже есть':'Already here','Новые статьи':'New papers','Повторы (не добавляю)':'Duplicates (not added)','Добавить':'Add','Отмена':'Cancel','Готово: добавлено':'Done, added','В этой папке нет PDF':'No PDFs in this folder','Сначала загрузи файл заметок.':'Load a notes file first.','Мои заметки':'My notes','Первый запуск':'First run','Загрузить notes_data.json':'Load notes_data.json','Начать с пустого':'Start empty',
 'Заметки хранятся у тебя на компьютере, в файле':'Your notes live on your own computer, in the file',
 'рядом с этой страницей. Загрузи его один раз — дальше страница будет помнить сама.':'next to this page. Load it once — after that the page remembers them itself.',
 'Файл никуда не уходит: всё остаётся в твоём браузере и на диске.':'Nothing is uploaded: everything stays in your browser and on your disk.',
@@ -274,7 +275,7 @@ const TR={en:{
 'Браузер не пускает страницу к файлам на диске напрямую. Нажми «Подключить папку» и выбери ARTICLES — тогда PDF будут открываться здесь же, со страницей и подсветкой.':'Naršyklė neleidžia šiam puslapiui tiesiogiai skaityti failų iš disko. Spausk „Prijungti straipsnių aplanką“ ir pasirink ARTICLES — tada PDF atsidarys čia pat, reikiamame puslapyje ir su paryškinta citata.',
 'Файлы pdfjs не найдены рядом со страницей.':'Šalia puslapio nerasti pdfjs failai.',
 'Браузер не поддерживает выбор папки. Открывай PDF кнопкой «Открыть в новой вкладке».':'Ši naršyklė nemoka pasirinkti aplanko. PDF atverk mygtuku „Atverti naujoje kortelėje“.',
-'Что нового':'Kas naujo','Закрыть':'Uždaryti','Первый запуск':'Pirmas paleidimas','Загрузить notes_data.json':'Įkelti notes_data.json','Начать с пустого':'Pradėti nuo tuščio',
+'Что нового':'Kas naujo','Закрыть':'Uždaryti','+ папка':'+ aplankas','добавить ещё папку со статьями':'pridėti dar vieną straipsnių aplanką','Папка':'Aplankas','Читаю PDF':'Skaitau PDF','Новых статей':'Naujų straipsnių','Уже есть':'Jau yra','Новые статьи':'Nauji straipsniai','Повторы (не добавляю)':'Pasikartojantys (nepridedami)','Добавить':'Pridėti','Отмена':'Atšaukti','Готово: добавлено':'Baigta, pridėta','В этой папке нет PDF':'Šiame aplanke PDF nėra','Сначала загрузи файл заметок.':'Pirma įkelk užrašų failą.','Мои заметки':'Mano užrašai','Первый запуск':'Pirmas paleidimas','Загрузить notes_data.json':'Įkelti notes_data.json','Начать с пустого':'Pradėti nuo tuščio',
 'Заметки хранятся у тебя на компьютере, в файле':'Užrašai laikomi tavo kompiuteryje, faile',
 'рядом с этой страницей. Загрузи его один раз — дальше страница будет помнить сама.':'šalia šio puslapio. Įkelk jį vieną kartą — toliau puslapis prisimins pats.',
 'Файл никуда не уходит: всё остаётся в твоём браузере и на диске.':'Niekas niekur nesiunčiama: viskas lieka tavo naršyklėje ir diske.',
@@ -638,11 +639,11 @@ function btnFolder(){
       try{const dir=await window.showDirectoryPicker();const out={};
         const walk=async(d,pre)=>{for await(const [n,h] of d.entries()){const path=pre?pre+'/'+n:n;
           if(h.kind==='file'&&n.toLowerCase().endsWith('.pdf'))out[path]=await h.getFile();else if(h.kind==='directory')await walk(h,path)}};
-        await walk(dir,'');files=out;afterFolder();return}catch(e){if(e&&e.name==='AbortError')return}
+        await walk(dir,'');Object.assign(files,out);afterFolder();return}catch(e){if(e&&e.name==='AbortError')return}
     }
     const inp=document.createElement('input');inp.type='file';inp.webkitdirectory=true;inp.multiple=true;
     inp.onchange=()=>{const out={};[...inp.files].forEach(f=>{if(!f.name.toLowerCase().endsWith('.pdf'))return;
-      const rp=(f.webkitRelativePath||f.name).split('/').slice(1).join('/')||f.name;out[rp]=f});files=out;afterFolder()};
+      const rp=(f.webkitRelativePath||f.name).split('/').slice(1).join('/')||f.name;out[rp]=f});Object.assign(files,out);afterFolder()};
     inp.click()};
   return b;
 }
@@ -714,6 +715,7 @@ function applyLang(){
   $('#btnLoad').textContent=T('Загрузить');$('#btnLoad').title=T('загрузить файл заметок');
   $('#btnFsm').title=T('уменьшить текст заметок');$('#btnFsp').title=T('увеличить текст заметок');
   $('#btnDark').title=T('тёмная тема');
+  $('#btnAddLib').textContent=T('+ папка');$('#btnAddLib').title=T('добавить ещё папку со статьями');
   $('#newsBtn').title=T('Что нового');
   if(window._newsRender&&$('#newsPanel')&&$('#newsPanel').classList.contains('show'))window._newsRender();
   opts($('#fStatus'),[['',"Все: прочитано и нет"],['0','Не читала'],['1','Читаю'],['2','Прочитано'],['01','Не прочитано']]);
@@ -750,6 +752,13 @@ $('#lang').onchange=()=>{L=$('#lang').value;LSset('dhn_lang',L);applyLang()};
 <script>
 /* ---------- что нового ---------- */
 const CHANGELOG=[
+{d:'2026-12-01',
+ ru:['Кнопка «+ папка»: можно добавить другие папки со статьями. Страница сама читает каждый PDF, достаёт название, год, DOI и число страниц и заводит статью с пустыми заметками',
+  'Повторы не добавляются: статья узнаётся по DOI, по имени файла и по названию, даже если файл переименован или лежит в другой папке. Перед добавлением показывается список новых статей и список повторов'],
+ en:['“+ folder” button: you can add other folders of papers. The page reads each PDF itself, takes the title, year, DOI and page count, and creates an entry with empty notes',
+  'Duplicates are not added: a paper is recognised by its DOI, file name and title, even if the file was renamed or sits in another folder. Before adding you see the list of new papers and the list of duplicates'],
+ lt:['Mygtukas „+ aplankas“: galima pridėti kitus straipsnių aplankus. Puslapis pats perskaito kiekvieną PDF, paima pavadinimą, metus, DOI ir puslapių skaičių ir sukuria įrašą su tuščiais užrašais',
+  'Pasikartojantys nepridedami: straipsnis atpažįstamas pagal DOI, failo pavadinimą ir antraštę, net jei failas pervadintas ar guli kitame aplanke. Prieš pridedant parodomas naujų straipsnių ir pasikartojančių sąrašas']},
 {d:'2026-11-27',
  ru:['Исправлено: кнопка «Что нового» ломалась, когда на ней была красная точка — она превращалась в маленький кружок, а значок вылезал наружу. Точка и кружки «прочитано» в списке статей случайно использовали одно и то же имя стиля'],
  en:['Fixed: the “What’s new” button broke while the red dot was on it — the button shrank to a small circle and the icon spilled out. The dot and the read-status circles in the paper list happened to share one style name'],
@@ -819,4 +828,135 @@ const CHANGELOG=[
  $('#lang').addEventListener('change',()=>{if(pan.classList.contains('show'))render()});
  window._newsRender=render;
 })();
+</script>
+<script>
+/* ---------- добавление других папок со статьями ---------- */
+const normTxt=s=>(s||'').toLowerCase().replace(/[^a-z0-9а-яё]/gi,'');
+const normDoi=s=>(s||'').toLowerCase().replace(/[).,;]+$/,'');
+const DOIRE=/10\.\d{4,9}\/[^\s"<>,;)\]]+/;
+
+function pickFolder(){return new Promise(async res=>{
+  if(window.showDirectoryPicker){
+    try{const dir=await window.showDirectoryPicker();const out={};
+      const walk=async(d,pre)=>{for await(const [n,h] of d.entries()){const path=pre?pre+'/'+n:n;
+        if(h.kind==='file'&&n.toLowerCase().endsWith('.pdf'))out[path]=await h.getFile();
+        else if(h.kind==='directory')await walk(h,path)}};
+      await walk(dir,'');return res({name:dir.name||'folder',map:out})}
+    catch(e){if(e&&e.name==='AbortError')return res(null)}}
+  const inp=document.createElement('input');inp.type='file';inp.webkitdirectory=true;inp.multiple=true;
+  inp.onchange=()=>{const out={};let root='folder';
+    [...inp.files].forEach(f=>{const parts=(f.webkitRelativePath||f.name).split('/');
+      if(parts.length>1)root=parts[0];
+      if(!f.name.toLowerCase().endsWith('.pdf'))return;
+      out[parts.slice(1).join('/')||f.name]=f});
+    res({name:root,map:out})};
+  inp.click()})}
+
+async function readMeta(file){
+  const out={pages:0,title:'',doi:'',year:'',authors:''};
+  try{
+    const doc=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;
+    out.pages=doc.numPages;
+    const pg=await doc.getPage(1),vp=pg.getViewport({scale:1}),tc=await pg.getTextContent();
+    const items=tc.items.filter(i=>(i.str||'').trim());
+    const text=items.map(i=>i.str).join(' ').replace(/\s+/g,' ');
+    const dm=text.match(DOIRE); if(dm)out.doi=normDoi(dm[0]);
+    const years=(text.match(/\b(19[89]\d|20[0-3]\d)\b/g)||[]).map(Number).filter(y=>y<=new Date().getFullYear());
+    if(years.length){const c={};years.forEach(y=>c[y]=(c[y]||0)+1);
+      out.year=String(Object.entries(c).sort((a,b)=>b[1]-a[1]||b[0]-a[0])[0][0])}
+    let md=null;try{md=await doc.getMetadata()}catch(e){}
+    const mt=md&&md.info&&md.info.Title?String(md.info.Title).trim():'';
+    if(mt.length>15&&!/^(microsoft word|untitled|layout|\d+\.indd|doi:)/i.test(mt))out.title=mt;
+    if(!out.title){
+      const sz=items.map(i=>Math.abs(i.transform[3])||0),max=Math.max(0,...sz);
+      if(max>0){const big=items.filter((i,k)=>sz[k]>max*0.9&&i.transform[5]>vp.height*0.45);
+        out.title=big.map(i=>i.str).join(' ').replace(/\s+/g,' ').trim()}}
+    await doc.destroy();
+  }catch(e){}
+  const base=file.name.replace(/\.pdf$/i,'');
+  if(!out.title||out.title.length<8)out.title=base.replace(/_/g,' ');
+  out.title=out.title.slice(0,220);
+  if(base.includes('_'))out.authors=base.split('_')[0].replace(/([a-z])([A-Z])/g,'$1 $2');
+  return out;
+}
+
+function dupIndex(){
+  const ix={doi:{},name:{}};
+  DOC.papers.forEach(p=>{
+    if(p.doi)ix.doi[normDoi(p.doi)]=p;
+    ix.name[normTxt(p.file.split('/').pop().replace(/\.pdf$/i,'').replace(/\s*\(\d+\)$/,''))]=p});
+  return ix;
+}
+function findDup(m,ix){
+  if(m.doi&&ix.doi[m.doi])return ix.doi[m.doi];
+  if(ix.name[m.nname])return ix.name[m.nname];
+  if(m.ntitle.length>30){
+    for(const p of DOC.papers){const t=normTxt(p.title);
+      if(t.length>30&&(t.startsWith(m.ntitle.slice(0,40))||m.ntitle.startsWith(t.slice(0,40))))return p}}
+  return null;
+}
+
+function impPanel(){let el=$('#impPanel');
+  if(!el){el=E('div');el.id='impPanel';document.body.append(el)}
+  el.classList.add('show');return el}
+
+async function importFolder(lib,map,auto){
+  const pan=impPanel();pan.textContent='';
+  const h=E('h3');h.append(E('span',null,T('Папка')+': '+lib));
+  const x=E('button','mini','✕');x.style.marginLeft='auto';x.onclick=()=>pan.classList.remove('show');h.append(x);
+  pan.append(h);
+  const keys=Object.keys(map).sort((a,b)=>{
+    const c=x=>/\(\d+\)\.pdf$/i.test(x)?1:0;           /* копии «(1)» — в конец */
+    return c(a)-c(b) || b.length-a.length;                /* длиннее имя — информативнее */
+  });
+  if(!keys.length){pan.append(E('p',null,T('В этой папке нет PDF')));return {added:0,dups:0}}
+  const prog=E('p',null,T('Читаю PDF')+': 0 / '+keys.length);pan.append(prog);
+  const ix=dupIndex(),seen={},fresh=[],dups=[];
+  for(let i=0;i<keys.length;i++){
+    const rel=keys[i],f=map[rel];
+    prog.textContent=T('Читаю PDF')+': '+(i+1)+' / '+keys.length;
+    const m=await readMeta(f);
+    m.nname=normTxt(rel.split('/').pop().replace(/\.pdf$/i,'').replace(/\s*\(\d+\)$/,''));
+    m.ntitle=normTxt(m.title);
+    const batchKey=m.doi||m.ntitle.slice(0,60)||m.nname;
+    const d=findDup(m,ix);
+    if(d)dups.push({rel,title:m.title,why:d.title});
+    else if(seen[batchKey])dups.push({rel,title:m.title,why:seen[batchKey]});
+    else{seen[batchKey]=m.title;fresh.push({rel,f,m})}
+  }
+  prog.textContent=T('Новых статей')+': '+fresh.length+' · '+T('Уже есть')+': '+dups.length;
+  const list=E('div');list.style.cssText='max-height:34vh;overflow:auto;margin:8px 0';
+  if(fresh.length){list.append(E('h4',null,T('Новые статьи')));
+    const ul=E('ul');fresh.forEach(o=>ul.append(E('li',null,(o.m.year?o.m.year+' · ':'')+o.m.title.slice(0,110))));list.append(ul)}
+  if(dups.length){list.append(E('h4',null,T('Повторы (не добавляю)')));
+    const ul=E('ul');dups.slice(0,80).forEach(o=>ul.append(E('li',null,o.rel.split('/').pop())));list.append(ul)}
+  pan.append(list);
+  const doAdd=()=>{
+    fresh.forEach(({rel,f,m})=>{
+      const path=lib+'/'+rel;files[path]=f;
+      const dir=rel.includes('/')?lib+' / '+rel.split('/').slice(0,-1).join('/'):lib;
+      DOC.papers.push({file:path,folder:dir,title:m.title,authors:m.authors||'',year:m.year||'',journal:'',
+        doi:m.doi||'',pages:m.pages||1,tags:[],rel:1,status:0,
+        blocks:[{t:'h',x:T('Мои заметки')},{t:'p',x:''}]})});
+    Object.keys(map).forEach(rel=>{files[lib+'/'+rel]=map[rel];if(!files[rel])files[rel]=map[rel]});
+    DOC.papers.forEach(p=>p._h=hay(p));
+    save();buildFolders();renderList();
+    pan.textContent='';pan.append(E('p',null,T('Готово: добавлено')+' '+fresh.length));
+    setTimeout(()=>pan.classList.remove('show'),2500)};
+  if(auto){doAdd();return {added:fresh.length,dups:dups.length}}
+  const row=E('div','row');
+  const ok=E('button',null,T('Добавить')+' '+fresh.length);ok.onclick=doAdd;
+  if(!fresh.length)ok.disabled=true;
+  const no=E('button','mini',T('Отмена'));no.onclick=()=>pan.classList.remove('show');
+  row.append(ok,no);pan.append(row);
+  return {added:0,dups:dups.length,pending:fresh.length};
+}
+window._importFolder=importFolder;
+
+$('#btnAddLib').onclick=async()=>{
+  if(!DOC){alert(T('Сначала загрузи файл заметок.'));return}
+  if(!window.pdfjsLib){alert(T('Файлы pdfjs не найдены рядом со страницей.'));return}
+  const pick=await pickFolder();if(!pick)return;
+  await importFolder(pick.name,pick.map,false);
+};
 </script>
